@@ -17,7 +17,7 @@
 const plans=[
 {title:'Trening A – klatka, barki, brzuch',focus:'Górna część ciała i proporcje',items:[['Wyciskanie sztangi leżąc','3 × 6–8','Klatka piersiowa','bench.jpg','Kontroluj opuszczanie i nie odbijaj sztangi.'],['Wyciskanie hantli na skosie dodatnim','3 × 8–12','Górna klatka','bench.jpg','Łopatki stabilnie, zakres bez bólu barku.'],['Unoszenie hantli bokiem','3 × 12–15','Barki boczne','shoulder.jpg','Prowadź łokcie, nie kołysz tułowiem.'],['Ściąganie drążka wyciągu górnego','3 × 8–12','Plecy','row.jpg','Ściągaj łokcie w dół, bez bujania.'],['Cable crunch','3 × 12–15','Brzuch','crunch.jpg','Zginaj tułów, nie ciągnij samymi rękami.'],['Dead bug','2 × 10–12 / strona','Stabilizacja','deadbug.jpg','Utrzymuj odcinek lędźwiowy stabilnie.']]},
 {title:'Trening B – plecy, tył ciała, ramiona',focus:'Szerokość pleców i tylna taśma',items:[['Wiosłowanie z podparciem klatki','3 × 8–12','Plecy','row.jpg','Nie unoś barków do uszu.'],['Wiosłowanie na wyciągu','2 × 10–12','Plecy','row.jpg','Kontroluj powrót i łopatki.'],['Romanian deadlift','3 × 8–10','Tył ud i pośladki','deadlift.jpg','Ruch z biodra, neutralne plecy.'],['Odwrotne rozpiętki','3 × 12–15','Tylne barki','shoulder.jpg','Lekki ciężar, bez szarpania.'],['Uginanie nóg na maszynie','3 × 10–15','Dwugłowe uda','legcurl.jpg','Pełna kontrola ruchu.'],['Hammer curls','2 × 10–12','Biceps','shoulder.jpg','Łokcie blisko tułowia.'],['Unoszenie kolan w zwisie','3 × 10–15','Brzuch','deadbug.jpg','Bez kołysania.']]},
-{title:'Trening C – barki, klatka, plecy, nogi',focus:'Proporcje i bodziec hipertroficzny',items:[['Wyciskanie hantli nad głowę','3 × 8–10','Barki','shoulder.jpg','Nie przeprostowuj odcinka lędźwiowego.'],['Rozpiętki na bramie od dołu','3 × 12–15','Górna klatka','bench.jpg','Płynny ruch, lekki ciężar.'],['Wiosłowanie hantlem jednorącz','3 × 10–12 / strona','Plecy','row.jpg','Stabilny tułów.'],['Unoszenie hantli bokiem','2 × 15–20','Barki boczne','shoulder.jpg','Kontroluj opuszczanie.'],['Hip thrust','3 × 10–12','Pośladki','hipthrust.jpg','Dopnij pośladki bez przeprostu pleców.'],['Przysiad do ławki','2 × 10–12','Nogi','squat.jpg','Tylko zakres bez bólu kolana.'],['Plank','3 × 30–60 s','Brzuch','deadbug.jpg','Utrzymuj linię tułowia.']]}
+{title:'Trening C – barki, klatka, plecy, nogi',focus:'Proporcje i bodziec hipertroficzny',items:[['Wyciskanie hantli nad głowę','3 × 8–10','Barki','shoulder.jpg','Nie przeprostowuj odcinka lędźwiowego.'],['Rozpiętki na bramie od dołu','3 × 12–15','Górna klatka','bench.jpg','Płynny ruch, lekki ciężar.'],['Wiosłowanie hantlem jednorącz','3 × 10–12 / strona','Plecy','row.jpg','Stabilny tułów.'],['Unoszenie hantli bokiem','2 × 15–20','Barki boczne','shoulder.jpg','Kontroluj opuszczanie.'],['Hip thrust','3 × 10–12','Pośladki','hipthrust.jpg','Dopnij pośladki bez przeprostu pleców.'],['Przysiad do boxa','2 × 10–12','Nogi','box-squat.webp','Tylko zakres bez bólu kolana.'],['Plank','3 × 30–60 s','Brzuch','deadbug.jpg','Utrzymuj linię tułowia.']]}
 ];
 const demoVideos={}; // External videos disabled until each exercise demo is verified.
 const alternatives={
@@ -56,12 +56,52 @@ const exerciseImageMap={
 'Wiosłowanie hantlem jednorącz':'single-arm-row.webp',
 'Unoszenie kolan w zwisie':'hanging-knee-raise.webp',
 'Hip thrust':'hip-thrust.webp',
-'Przysiad do ławki':'box-squat.svg',
+'Przysiad do boxa':'box-squat.webp',
+'Plank':'plank.webp'
+};
+const alternativeImageMap={
+'Wyciskanie hantli leżąc':'bench-press.webp',
+'Wyciskanie na maszynie chest press':'bench-press.webp',
+'Wyciskanie na suwnicy Smitha':'bench-press.webp',
+'Wyciskanie sztangi na skosie dodatnim':'incline-dumbbell-press.webp',
+'Wyciskanie na maszynie skośnej':'incline-dumbbell-press.webp',
+'Unoszenie jednorącz na wyciągu':'lateral-raise.webp',
+'Unoszenie na maszynie lateral raise':'lateral-raise.webp',
+'Unoszenie hantli w opadzie':'reverse-fly.webp',
+'Podciąganie na maszynie assisted pull-up':'lat-pulldown.webp',
+'Ściąganie drążka neutralnym chwytem':'lat-pulldown.webp',
+'Ściąganie jednorącz na wyciągu':'lat-pulldown.webp',
+'Wiosłowanie na maszynie chest-supported':'chest-supported-row.webp',
+'Wiosłowanie hantlami na ławce skośnej':'chest-supported-row.webp',
+'Wiosłowanie na wyciągu siedząc':'seated-cable-row.webp',
+'Wiosłowanie jednorącz na wyciągu':'seated-cable-row.webp',
+'Wiosłowanie na maszynie siedząc':'seated-cable-row.webp',
+'Wiosłowanie hantlem z podparciem':'single-arm-row.webp',
+'Pull-through na wyciągu':'romanian-deadlift.webp',
+'Hip thrust':'hip-thrust.webp',
+'Uginanie nóg na maszynie':'leg-curl.jpg',
+'Odwrotny butterfly':'reverse-fly.webp',
+'Odwodzenie ramion na wyciągu':'reverse-fly.webp',
+'Face pull':'reverse-fly.webp',
+'Uginanie nóg siedząc':'leg-curl.jpg',
+'Uginanie nóg jednonóż':'leg-curl.jpg',
+'Glute bridge':'hip-thrust.webp',
+'Wyciskanie na maszynie shoulder press':'dumbbell-shoulder-press.webp',
+'Wyciskanie sztangi siedząc':'dumbbell-shoulder-press.webp',
+'Landmine press':'dumbbell-shoulder-press.webp',
+'Rozpiętki na butterfly':'cable-fly.webp',
+'Wstawanie z wysokiej ławki':'box-squat.webp',
+'Prostowanie nóg na maszynie w tolerowanym zakresie':'leg-extension.webp',
+'Suwnica z ograniczonym zakresem bez bólu':'box-squat.webp',
+'Janda sit-up':'cable-crunch.webp',
+'Pallof press':'cable-crunch.webp',
+'Spięcia brzucha na maszynie':'cable-crunch.webp',
+'Bird dog':'dead-bug.webp',
 'Plank':'plank.webp'
 };
 function exerciseArt(name){
- const file=exerciseImageMap[name]||'bench-press.webp';
- return `<img src="./assets/exercises/${file}" alt="${name} – prawidłowe wykonanie" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/exercises/bench-press.webp'">`;
+ const file=exerciseImageMap[name]||alternativeImageMap[name]||'dead-bug.webp';
+ return `<img src="./assets/exercises/${file}" alt="${name} – prawidłowe wykonanie" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/exercises/dead-bug.webp'">`;
 }
 function detailTab(which){const e=plans[activeExercise.d].items[activeExercise.i],list=alternatives[e[0]]||[];document.querySelectorAll('.detail-tab').forEach(b=>b.classList.toggle('active',b.dataset.detail===which));let body='';if(which==='exercise'){body=`<div class="detail-hero">${exerciseArt(e[0])}</div><div class="muscle-card"><b>Zaangażowane mięśnie</b><div class="muscle-list">${muscleTags(e).map((m,i)=>`<div><i style="background:${i?'#f5a623':'#ef554c'}"></i><span>${m[0]} <small>(${m[1]})</small></span></div>`).join('')}</div></div><div class="detail-stats"><div><small>Serie</small><b>${(e[1].match(/\d+/)||['3'])[0]}</b></div><div><small>Powtórzenia</small><b>${(e[1].split('×')[1]||'8–12').trim()}</b></div><div><small>Przerwa</small><b>90 s</b></div></div><p class="modal-note">Wskazówka: ${e[4]} Zachowaj kontrolowany ruch i nie trenuj przez ból.</p><button class="primary" onclick="markExerciseDone(${activeExercise.d},${activeExercise.i})">✓ Oznacz jako wykonane</button>`}else if(which==='alternatives'){body=`<p class="modal-note">Wybierz zamiennik dla tej samej docelowej grupy mięśniowej. Zachowaj serie i zakres powtórzeń z planu; ciężar dobierz ponownie.</p>${list.map((x,n)=>`<div class="alt-card"><div class="alt-art">${exerciseArt(x)}</div><div class="alt-copy"><b>${x}</b><small>${e[2]}</small><button class="secondary" onclick="replaceExercise(${activeExercise.d},${activeExercise.i},${n})">⇄ Zamień</button></div></div>`).join('')||'<p class="modal-note">Brak alternatyw dla tego ćwiczenia.</p>'}`}else{body=`<div class="info-card"><b>Wskazówki techniczne</b><p>${e[4]}</p><p>Tempo: kontrolowana faza opuszczania i płynne podnoszenie. Oddychaj regularnie, utrzymuj stabilną pozycję i dobierz obciążenie pozwalające zachować 2–3 powtórzenia w zapasie.</p><b>Parametry planu</b><p>${e[1]} · Przerwa orientacyjna 90 sekund</p></div>`}$('detailContent').innerHTML=body}
 let activeExercise={d:0,i:0};function showExerciseDemo(d,i){activeExercise={d,i};$('modalTitle').textContent=plans[d].items[i][0];$('modalBody').innerHTML=`<div class="detail-tabs"><button class="detail-tab active" data-detail="exercise" onclick="detailTab('exercise')">Ćwiczenie</button><button class="detail-tab" data-detail="alternatives" onclick="detailTab('alternatives')">Alternatywy</button><button class="detail-tab" data-detail="info" onclick="detailTab('info')">Informacje</button></div><div id="detailContent"></div>`;$('exerciseModal').classList.remove('hidden');detailTab('exercise')}
