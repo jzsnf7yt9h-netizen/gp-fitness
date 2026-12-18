@@ -21,21 +21,21 @@ const plans=[
 ];
 const demoVideos={}; // External videos disabled until each exercise demo is verified.
 const alternatives={
-'Wyciskanie sztangi leżąc':['Wyciskanie hantli leżąc','Wyciskanie na maszynie chest press','Wyciskanie na suwnicy Smitha'],
-'Wyciskanie hantli na skosie dodatnim':['Wyciskanie sztangi na skosie dodatnim','Wyciskanie na maszynie skośnej','Rozpiętki na bramie od dołu'],
-'Unoszenie hantli bokiem':['Unoszenie jednorącz na wyciągu','Unoszenie na maszynie lateral raise','Unoszenie hantli w opadzie'],
-'Ściąganie drążka wyciągu górnego':['Podciąganie na maszynie assisted pull-up','Ściąganie drążka neutralnym chwytem','Ściąganie jednorącz na wyciągu'],
-'Wiosłowanie z podparciem klatki':['Wiosłowanie na maszynie chest-supported','Wiosłowanie hantlami na ławce skośnej','Wiosłowanie na wyciągu siedząc'],
-'Wiosłowanie na wyciągu':['Wiosłowanie jednorącz na wyciągu','Wiosłowanie na maszynie siedząc','Wiosłowanie hantlem z podparciem'],
-'Romanian deadlift':['Pull-through na wyciągu','Hip thrust','Uginanie nóg na maszynie'],
-'Odwrotne rozpiętki':['Odwrotny butterfly','Odwodzenie ramion na wyciągu','Face pull'],
-'Uginanie nóg na maszynie':['Uginanie nóg siedząc','Uginanie nóg jednonóż','Glute bridge'],
+'Wyciskanie sztangi leżąc':['Wyciskanie hantli na ławce skośnej','Rozpiętki na bramie'],
+'Wyciskanie hantli na skosie dodatnim':['Wyciskanie sztangi leżąc','Rozpiętki na bramie'],
+'Unoszenie hantli bokiem':['Unoszenie jednorącz na wyciągu','Unoszenie hantli bokiem z podparciem','Unoszenie hantli bokiem'],
+'Ściąganie drążka wyciągu górnego':['Ściąganie drążka neutralnym chwytem'],
+'Wiosłowanie z podparciem klatki':['Wiosłowanie hantlami na ławce skośnej','Wiosłowanie sztangą z podparciem','Wiosłowanie na wyciągu siedząc'],
+'Wiosłowanie na wyciągu':['Wiosłowanie jednorącz na wyciągu','Wiosłowanie hantlem z podparciem','Wiosłowanie hantlami na ławce skośnej'],
+'Romanian deadlift':['Pull-through na wyciągu','Hip thrust','Martwy ciąg rumuński ze sztangą'],
+'Odwrotne rozpiętki':['Odwrotny butterfly','Face pull','Odwrotne rozpiętki z hantlami'],
+'Uginanie nóg na maszynie':['Uginanie nóg leżąc'],
 'Wyciskanie hantli nad głowę':['Wyciskanie na maszynie shoulder press','Wyciskanie sztangi siedząc','Landmine press'],
-'Rozpiętki na bramie od dołu':['Wyciskanie hantli na skosie dodatnim','Wyciskanie na maszynie skośnej','Rozpiętki na butterfly'],
-'Wiosłowanie hantlem jednorącz':['Wiosłowanie na wyciągu jednorącz','Wiosłowanie z podparciem klatki','Wiosłowanie na maszynie siedząc'],
-'Przysiad do ławki':['Suwnica z ograniczonym zakresem bez bólu','Wstawanie z wysokiej ławki','Prostowanie nóg na maszynie w tolerowanym zakresie'],
-'Cable crunch':['Janda sit-up','Pallof press','Spięcia brzucha na maszynie'],
-'Dead bug':['Bird dog','Pallof press','Plank']
+'Rozpiętki na bramie od dołu':['Rozpiętki na bramie','Rozpiętki na bramie od dołu'],
+'Wiosłowanie hantlem jednorącz':['Wiosłowanie jednorącz na wyciągu','Wiosłowanie z podparciem klatki','Wiosłowanie na wyciągu siedząc'],
+'Przysiad do ławki':['Przysiad do boxa','Prostowanie nóg na maszynie','Cable glute kickback'],
+'Cable crunch':['Dead bug','Plank','Unoszenie kolan w zwisie'],
+'Dead bug':['Cable crunch','Plank','Unoszenie kolan w zwisie']
 };
 function muscleTags(e){const n=e[0].toLowerCase();if(n.includes('wycisk')||n.includes('rozpięt'))return [['Klatka piersiowa','główny'],['Triceps','pomocniczy'],['Przedni akton barków','pomocniczy']];if(n.includes('wiosł')||n.includes('ściągan')||n.includes('deadlift'))return [['Plecy / najszerszy','główny'],['Biceps','pomocniczy'],['Tylny akton barków','pomocniczy']];if(n.includes('unoszenie')||n.includes('barki'))return [['Barki','główny'],['Czworoboczny','pomocniczy']];if(n.includes('nogi')||n.includes('przysiad')||n.includes('hip thrust')||n.includes('uginanie'))return [['Nogi / pośladki','główny'],['Mięśnie stabilizujące','pomocniczy']];return [['Brzuch / core','główny'],['Mięśnie stabilizujące','pomocniczy']]}
 const exerciseImageMap={
@@ -60,48 +60,43 @@ const exerciseImageMap={
 'Plank':'plank.webp'
 };
 const alternativeImageMap={
-'Wyciskanie hantli leżąc':'bench-press.webp',
-'Wyciskanie na maszynie chest press':'bench-press.webp',
-'Wyciskanie na suwnicy Smitha':'bench-press.webp',
-'Wyciskanie sztangi na skosie dodatnim':'incline-dumbbell-press.webp',
-'Wyciskanie na maszynie skośnej':'incline-dumbbell-press.webp',
-'Unoszenie jednorącz na wyciągu':'lateral-raise.webp',
-'Unoszenie na maszynie lateral raise':'lateral-raise.webp',
-'Unoszenie hantli w opadzie':'reverse-fly.webp',
-'Podciąganie na maszynie assisted pull-up':'lat-pulldown.webp',
+'Wyciskanie hantli na ławce skośnej':'incline-dumbbell-press.webp',
+'Rozpiętki na bramie':'cable-fly.webp',
+'Unoszenie jednorącz na wyciągu':'cable-lateral-raise.webp',
+'Unoszenie hantli bokiem z podparciem':'lateral-raise-2.webp',
+'Unoszenie hantli bokiem':'lateral-raise.webp',
+'Wiosłowanie na wyciągu siedząc':'seated-cable-row-neutral.webp',
 'Ściąganie drążka neutralnym chwytem':'lat-pulldown.webp',
-'Ściąganie jednorącz na wyciągu':'lat-pulldown.webp',
-'Wiosłowanie na maszynie chest-supported':'chest-supported-row.webp',
-'Wiosłowanie hantlami na ławce skośnej':'chest-supported-row.webp',
-'Wiosłowanie na wyciągu siedząc':'seated-cable-row.webp',
-'Wiosłowanie jednorącz na wyciągu':'seated-cable-row.webp',
-'Wiosłowanie na maszynie siedząc':'seated-cable-row.webp',
+'Wiosłowanie jednorącz na wyciągu':'single-arm-cable-row.webp',
+'Face pull':'face-pull.webp',
+'Wiosłowanie hantlami na ławce skośnej':'chest-supported-dumbbell-row.webp',
+'Wiosłowanie sztangą z podparciem':'chest-supported-barbell-row.webp',
 'Wiosłowanie hantlem z podparciem':'single-arm-row.webp',
-'Pull-through na wyciągu':'romanian-deadlift.webp',
-'Hip thrust':'hip-thrust.webp',
-'Uginanie nóg na maszynie':'leg-curl.jpg',
-'Odwrotny butterfly':'reverse-fly.webp',
-'Odwodzenie ramion na wyciągu':'reverse-fly.webp',
-'Face pull':'reverse-fly.webp',
-'Uginanie nóg siedząc':'leg-curl.jpg',
-'Uginanie nóg jednonóż':'leg-curl.jpg',
-'Glute bridge':'hip-thrust.webp',
-'Wyciskanie na maszynie shoulder press':'dumbbell-shoulder-press.webp',
-'Wyciskanie sztangi siedząc':'dumbbell-shoulder-press.webp',
-'Landmine press':'dumbbell-shoulder-press.webp',
-'Rozpiętki na butterfly':'cable-fly.webp',
-'Wstawanie z wysokiej ławki':'box-squat.webp',
-'Prostowanie nóg na maszynie w tolerowanym zakresie':'leg-extension.webp',
-'Suwnica z ograniczonym zakresem bez bólu':'box-squat.webp',
-'Janda sit-up':'cable-crunch.webp',
-'Pallof press':'cable-crunch.webp',
-'Spięcia brzucha na maszynie':'cable-crunch.webp',
-'Bird dog':'dead-bug.webp',
-'Plank':'plank.webp'
+'Pull-through na wyciągu':'cable-pull-through.webp',
+'Hip thrust':'hip-thrust-alt.webp',
+'Martwy ciąg rumuński ze sztangą':'romanian-deadlift.webp',
+'Odwrotny butterfly':'reverse-pec-deck.webp',
+'Odwrotne rozpiętki z hantlami':'reverse-fly.webp',
+'Uginanie nóg leżąc':'leg-curl.jpg',
+'Prostowanie nóg na maszynie':'leg-extension.webp',
+'Cable glute kickback':'cable-glute-kickback.webp',
+'Wyciskanie na maszynie shoulder press':'machine-shoulder-press.webp',
+'Wyciskanie sztangi siedząc':'seated-barbell-shoulder-press.webp',
+'Landmine press':'landmine-press.webp',
+'Rozpiętki na bramie od dołu':'low-to-high-cable-fly.webp',
+'Wyciskanie sztangi leżąc':'bench-press.webp',
+'Wyciskanie hantli na skosie dodatnim':'incline-dumbbell-press.webp',
+'Przysiad do boxa':'box-squat.webp',
+'Dead bug':'dead-bug.webp',
+'Plank':'plank.webp',
+'Unoszenie kolan w zwisie':'hanging-knee-raise.webp',
+'Cable crunch':'cable-crunch.webp',
+'Unoszenie kolan w zwisie':'hanging-knee-raise.webp'
 };
 function exerciseArt(name){
- const file=exerciseImageMap[name]||alternativeImageMap[name]||'dead-bug.webp';
- return `<img src="./assets/exercises/${file}" alt="${name} – prawidłowe wykonanie" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='./assets/exercises/dead-bug.webp'">`;
+ const file=Object.prototype.hasOwnProperty.call(exerciseImageMap,name)?exerciseImageMap[name]:alternativeImageMap[name];
+ if(!file) return `<div class="exercise-placeholder" role="img" aria-label="Brak zweryfikowanego zdjęcia: ${name}"><span>GP</span><small>${name}</small><em>Zdjęcie w przygotowaniu</em></div>`;
+ return `<img src="./assets/exercises/${file}" alt="${name} – prawidłowe wykonanie" loading="lazy" decoding="async" onerror="this.onerror=null;this.outerHTML='<div class=\\"exercise-placeholder\\"><span>GP</span><small>${name}</small><em>Zdjęcie w przygotowaniu</em></div>'">`;
 }
 function detailTab(which){const e=plans[activeExercise.d].items[activeExercise.i],list=alternatives[e[0]]||[];document.querySelectorAll('.detail-tab').forEach(b=>b.classList.toggle('active',b.dataset.detail===which));let body='';if(which==='exercise'){body=`<div class="detail-hero">${exerciseArt(e[0])}</div><div class="muscle-card"><b>Zaangażowane mięśnie</b><div class="muscle-list">${muscleTags(e).map((m,i)=>`<div><i style="background:${i?'#f5a623':'#ef554c'}"></i><span>${m[0]} <small>(${m[1]})</small></span></div>`).join('')}</div></div><div class="detail-stats"><div><small>Serie</small><b>${(e[1].match(/\d+/)||['3'])[0]}</b></div><div><small>Powtórzenia</small><b>${(e[1].split('×')[1]||'8–12').trim()}</b></div><div><small>Przerwa</small><b>90 s</b></div></div><p class="modal-note">Wskazówka: ${e[4]} Zachowaj kontrolowany ruch i nie trenuj przez ból.</p><button class="primary" onclick="markExerciseDone(${activeExercise.d},${activeExercise.i})">✓ Oznacz jako wykonane</button>`}else if(which==='alternatives'){body=`<p class="modal-note">Wybierz zamiennik dla tej samej docelowej grupy mięśniowej. Zachowaj serie i zakres powtórzeń z planu; ciężar dobierz ponownie.</p>${list.map((x,n)=>`<div class="alt-card"><div class="alt-art">${exerciseArt(x)}</div><div class="alt-copy"><b>${x}</b><small>${e[2]}</small><button class="secondary" onclick="replaceExercise(${activeExercise.d},${activeExercise.i},${n})">⇄ Zamień</button></div></div>`).join('')||'<p class="modal-note">Brak alternatyw dla tego ćwiczenia.</p>'}`}else{body=`<div class="info-card"><b>Wskazówki techniczne</b><p>${e[4]}</p><p>Tempo: kontrolowana faza opuszczania i płynne podnoszenie. Oddychaj regularnie, utrzymuj stabilną pozycję i dobierz obciążenie pozwalające zachować 2–3 powtórzenia w zapasie.</p><b>Parametry planu</b><p>${e[1]} · Przerwa orientacyjna 90 sekund</p></div>`}$('detailContent').innerHTML=body}
 let activeExercise={d:0,i:0};function showExerciseDemo(d,i){activeExercise={d,i};$('modalTitle').textContent=plans[d].items[i][0];$('modalBody').innerHTML=`<div class="detail-tabs"><button class="detail-tab active" data-detail="exercise" onclick="detailTab('exercise')">Ćwiczenie</button><button class="detail-tab" data-detail="alternatives" onclick="detailTab('alternatives')">Alternatywy</button><button class="detail-tab" data-detail="info" onclick="detailTab('info')">Informacje</button></div><div id="detailContent"></div>`;$('exerciseModal').classList.remove('hidden');detailTab('exercise')}
@@ -140,6 +135,6 @@ $('importMorpho').onclick=async()=>{const f=$('morphoFile').files[0];if(!f){$('m
 </div>
 <style>
 :root{--navy:#07110d;--navy2:#14221b;--green:#62ed42;--bg:#080d0a;--card:#151c18;--text:#f4f7f3;--muted:#a0ada4;--line:#2a372e}
-body{background:var(--bg);color:var(--text)}header{background:linear-gradient(135deg,#050806,#17251b)}.card{background:var(--card);box-shadow:0 3px 16px #0008}.tab{background:#202a24;color:#dce8df}.tab.active{background:var(--green);color:#081108}.metric,.stat,.photoBox,.day{background:#202a24;color:var(--text)}.secondary{background:#26332a;color:#eaf5eb}.primary{background:var(--green);color:#081108}.notice{background:#2a2415;border-color:#594923;color:#f0dba7}input,select,textarea{background:#101713;color:#f4f7f3;border-color:#35443a}.exercise{grid-template-columns:112px 1fr}.exercise-thumb img,.detail-hero img,.alt-art img{width:100%;height:100%;object-fit:cover;display:block;border-radius:10px}.exercise-thumb{height:92px;overflow:hidden;border-radius:10px;background:#101713}.detail-hero{height:auto;max-height:360px;overflow:hidden;border-radius:14px}.detail-hero img{height:auto;max-height:360px;object-fit:contain}.alt-art{height:100px;overflow:hidden;border-radius:10px}.exercise-demo{height:76px;border-radius:12px;background:radial-gradient(circle at 50% 45%,#34513a,#17231b 68%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--green);font-size:9px;font-weight:800;gap:5px}.demo-icon{font-size:26px;border:1px solid #62ed42;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;padding-left:3px}.exercise-actions{margin-top:7px}.exercise-actions button{font-size:10px;padding:8px 5px}.modal{position:fixed;inset:0;background:#000c;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modal.hidden{display:none}.modal-panel{width:100%;max-width:650px;max-height:88vh;overflow:auto;background:#151c18;border:1px solid #344338;border-radius:20px;padding:16px;color:#f4f7f3}.modal-panel h2{font-size:17px}.modal-panel iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}.alt-item{padding:11px 0;border-top:1px solid #344338}.alt-item button{margin-top:7px}.modal-note{font-size:12px;color:#a0ada4;line-height:1.5}.sets{color:#62ed42}.badge{background:#1c3a24;color:#8df17c}
+body{background:var(--bg);color:var(--text)}header{background:linear-gradient(135deg,#050806,#17251b)}.card{background:var(--card);box-shadow:0 3px 16px #0008}.tab{background:#202a24;color:#dce8df}.tab.active{background:var(--green);color:#081108}.metric,.stat,.photoBox,.day{background:#202a24;color:var(--text)}.secondary{background:#26332a;color:#eaf5eb}.primary{background:var(--green);color:#081108}.notice{background:#2a2415;border-color:#594923;color:#f0dba7}input,select,textarea{background:#101713;color:#f4f7f3;border-color:#35443a}.exercise{grid-template-columns:112px 1fr}.exercise-thumb img,.detail-hero img,.alt-art img{width:100%;height:100%;object-fit:cover;display:block;border-radius:10px}.exercise-thumb{height:92px;overflow:hidden;border-radius:10px;background:#101713}.exercise-placeholder{height:100%;min-height:92px;border-radius:10px;background:linear-gradient(135deg,#17241c,#26372b);border:1px solid #35483a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;color:#8fe879;gap:3px}.exercise-placeholder span{font-weight:900;font-size:19px}.exercise-placeholder small{font-size:11px;color:#f0f5ef}.exercise-placeholder em{font-size:9px;color:#a0ada4;font-style:normal}.detail-hero{height:auto;max-height:360px;overflow:hidden;border-radius:14px}.detail-hero img{height:auto;max-height:360px;object-fit:contain}.alt-art{height:100px;overflow:hidden;border-radius:10px}.alt-art .exercise-placeholder{min-height:100px}.exercise-demo{height:76px;border-radius:12px;background:radial-gradient(circle at 50% 45%,#34513a,#17231b 68%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--green);font-size:9px;font-weight:800;gap:5px}.demo-icon{font-size:26px;border:1px solid #62ed42;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;padding-left:3px}.exercise-actions{margin-top:7px}.exercise-actions button{font-size:10px;padding:8px 5px}.modal{position:fixed;inset:0;background:#000c;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modal.hidden{display:none}.modal-panel{width:100%;max-width:650px;max-height:88vh;overflow:auto;background:#151c18;border:1px solid #344338;border-radius:20px;padding:16px;color:#f4f7f3}.modal-panel h2{font-size:17px}.modal-panel iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}.alt-item{padding:11px 0;border-top:1px solid #344338}.alt-item button{margin-top:7px}.modal-note{font-size:12px;color:#a0ada4;line-height:1.5}.sets{color:#62ed42}.badge{background:#1c3a24;color:#8df17c}
 </style>
 </body></html>

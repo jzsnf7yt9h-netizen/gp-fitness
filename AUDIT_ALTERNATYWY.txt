@@ -1,0 +1,18 @@
+GP FITNESS 3.1 — RAPORT KONTROLI ALTERNATYW
+
+Zakres: 15 grup ćwiczeń, 38 pozycji alternatywnych, 31 unikalnych nazw.
+
+Wynik kontroli technicznej:
+- Wszystkie pozycje alternatyw mają przypisany istniejący plik graficzny: TAK.
+- Brakujące przypisania/plik: 0.
+- Powtórzenia tego samego pliku dla różnych nazw: 0.
+
+Uwaga dotycząca zakresu: część pierwotnych propozycji została usunięta lub zastąpiona, gdy zdjęcie było nieobecne albo nie przedstawiało deklarowanego ćwiczenia. Lista alternatyw jest krótsza w tych grupach, w których nie dało się uczciwie przypisać trzech odrębnych, właściwych zdjęć. Nie dodano zdjęć pozornie pasujących.
+
+Kontrole wykonane:
+- sprawdzenie, czy nazwa każdej alternatywy ma przypisany plik;
+- sprawdzenie istnienia każdego pliku w assets/exercises;
+- kontrola składni JavaScript przez node --check;
+- aktualizacja nazwy cache service workera i precache wszystkich zdjęć ćwiczeń.
+
+Pozostałe ograniczenie: kontrola plików i przypisań nie zastępuje oceny każdego zdjęcia przez trenera/fizjoterapeutę ani testu na żywej stronie GitHub Pages.

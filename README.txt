@@ -1,15 +1,17 @@
-# GP Fitness 3.1 – pełna podmiana plików
+GP FITNESS 3.1 – IMAGE MAPPING CORRECTION
 
-1. W GitHub otwórz repozytorium `gp-fitness`.
-2. Usuń stare pliki z katalogu głównego oraz stary folder `assets` (lub nadpisz je nowymi).
-3. Wgraj zawartość tego pakietu do katalogu głównego repozytorium. Zachowaj strukturę `assets/exercises/`.
-4. Zatwierdź zmiany (Commit changes).
-5. Po wdrożeniu otwórz stronę i wykonaj twarde odświeżenie. Na iPhonie zamknij PWA i uruchom ponownie.
+This package corrects exercise and alternative image assignments.
+- Exercise alternatives now use movement-specific images where a verified matching visual is available.
+- Incorrect generic fallbacks have been removed. If an exact image is not available, the app displays a clearly labelled 'Zdjęcie w przygotowaniu' placeholder instead of an unrelated exercise photo.
+- Added 16 individual exercise image assets for rear delts, face pull, lateral raises, supported rows, cable rows, pull-through, hip thrust, leg extension, glute kickback and shoulder press variations.
+- Service worker cache name updated to gp-fitness-3.1-corrected and new assets are precached.
+- Training plans, sets, repetitions, logging and replacement behavior have not been intentionally changed.
 
-## Zawartość
-- `index.html` – nowa aplikacja 3.1
-- `assets/exercises/` – dopasowane obrazy ćwiczeń (oddzielne pliki)
-- `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png`
+DEPLOYMENT
+1. Export a backup from the app before replacing files.
+2. Extract this ZIP.
+3. Upload the CONTENTS of the GP_Fitness_3_1 folder to the repository root, replacing existing files and keeping the assets/exercises folder structure.
+4. Commit the changes.
+5. Open the live app and perform a hard refresh. If the old version remains, close the app and reopen after the service worker updates.
 
-## MorphoScan
-W zakładce Więcej znajduje się import CSV/JSON. Import jest lokalny w przeglądarce i dopisuje rozpoznane pomiary do dziennika, bez nadpisywania istniejących wpisów. Bezpośrednia synchronizacja z Apple Health nie jest możliwa w zwykłej aplikacji PWA; do tego potrzebna byłaby natywna aplikacja iOS.
+Note: some alternatives intentionally show a placeholder because the package does not contain a reliable matching photo for that exact exercise. This is preferable to showing a misleading photo.
